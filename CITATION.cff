@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite version 1.0.0 when using these results or programs."
+title: "The dimension of the isospectral locus for flat tori"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "For flat tori of dimension n at least five, the locus admitting a nonisometric isospectral partner has codimension 3n minus 7. The paper describes the extremal family and an arithmetic test for an individual Gram matrix. It also gives the dimension of crossings. In rank six the locus with three or more classes has the largest dimension allowed, and for one suitable rational polytope the count of such marked integral Grams attains its exponent. An appendix gives a separate finite construction that recovers an arbitrary family of independent blocks from one scalar length list. A companion note determines how many eigenvalues identify one integral pair of determinant 165 among all real competitors. Prepared with AI assistance; internal AI-assisted review only."
+keywords:
+  - "flat tori"
+  - "isospectrality"
+  - "quadratic forms"
+  - "theta series"
+  - "Jordan algebras"
+preferred-citation:
+  type: unpublished
+  title: "The dimension of the isospectral locus for flat tori"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"

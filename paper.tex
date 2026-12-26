@@ -1,0 +1,1726 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.24in,vmargin=1.04in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={The dimension of the isospectral locus for flat tori},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Dimension of the isospectral locus\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.15}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathrm{Id}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}The dimension of the isospectral locus\\[3pt]
+for flat tori\par}
+\vspace{8pt}
+{\large bigjokker\par}
+\vspace{3pt}
+{\small Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+How many parameters can a linear family of pairs of isospectral flat tori
+have if no single isometry works throughout? In dimension $n\ge5$ the
+sharp answer, including scale, is $B=\binom{n-2}{2}+4$. This is
+also the dimension of the locus of tori with a partner. The locus
+with three or more classes has dimension at most $B-1$, with
+equality in dimension six. We give a normal form at $B$ and a
+test for a single Gram matrix. Its coefficient space, closed under
+a quadratic operation, certifies uniqueness above $B$. At $B$ two
+binary matrices decide between one and two classes. For marked
+integral Grams in a compact window, imposing integrality on the
+partner halves the leading coefficient of the exceptional count.
+Those with three or more classes number $O(k^{B-1})$ in the $k$-th
+dilate of every compact window, and in dimension six this exponent
+is attained for one suitable rational polytope.
+\end{abstract}
+
+\section{Spectra with a second class}
+A marked lattice has a positive definite real symmetric Gram matrix
+$Q$ in an ordered basis. Put $Q[x]=x^t Qx$ and
+\[
+ \Theta_Q(t)=\sum_{x\in\Z^n}\exp(-\pi tQ[x]),\qquad t>0 .
+\]
+This records squared lengths with multiplicity, including both
+signs. Two matrices are isometric if one is $U^t Q U$ for an
+integer matrix of determinant $\pm1$. The \emph{fibre} of $Q$
+is the set of isometry classes with the same function $\Theta$.
+We count all real competitors. An integral Gram has integer
+inner products, including the off-diagonal entries.
+
+We work with frequency lattices. The eigenvalues on functions on
+a flat torus are $4\pi^2 Q[x]$ for the Gram of its dual lattice.
+Duality preserves the isometry question. Our arithmetic statements
+apply to these Grams, before passage to the quotient by isometries.
+
+Throughout, $n\ge5$. Let $\cP_n$ be the positive cone in $\Sym_n(\R)$ and $\cM_n$ the
+set of its points with at least two classes in their fibre. Write
+\[
+       T(j)=j(j+1)/2,\qquad m=n-3,\qquad B=T(m)+4 .
+\]
+We use Hausdorff dimension in the space of symmetric matrices.
+Every parameter count on the cone includes the freedom to rescale.
+
+\medskip
+\noindent\rule{\linewidth}{.35pt}\par
+\noindent{\sffamily\small
+\hyperref[th:main]{Theorems}\hfill
+\hyperref[normal]{Example}\hfill
+\hyperref[algorithm]{Two-matrix test}\hfill
+\hyperref[volume]{Counting}\hfill
+\hyperref[check]{Programs}\hfill
+\hyperref[transfer]{Appendix: finite lists}}
+
+\pg
+\linespread{1.25}\selectfont
+\setlength{\parskip}{.34em}
+\section{Three results and a reader's guide}
+A linear family is a real subspace of pairs of symmetric matrices
+containing a positive pair and giving equality of theta functions
+at all positive pairs. It is \emph{uniform} if one integer change
+of basis gives an isometry throughout. The two markings are
+independent. If an isometry exists at each positive point then
+one works throughout. Countably many proper linear subspaces
+cannot cover a relatively open set, by measure.
+
+\begin{thm}\label{th:main}
+For $n\ge5$ a nonuniform family has dimension at most $B$.
+At equality it is the family on page~\pageref{normal}, up to
+independent lattice basis changes. The set $\cM_n$ has dimension
+$B$, hence codimension $3n-7$. On the slice of trace one its
+dimension is $B-1$. On the moduli space of tori the dimensions are $B$ in total
+and $B-1$ at any fixed volume. The locus with at least
+three classes has dimension at most $B-1$ including scale,
+with equality for $n=6$.
+\end{thm}
+
+\begin{thm}\label{th:intrinsic}
+Let $d(Q)$ be the dimension defined on page~\pageref{closure}.
+It is the same throughout a fibre. If $d>B$ the fibre has one
+class. At $d=B$ it has at most two, with the exact test on
+page~\pageref{algorithm}. In the two-class case each lattice has
+only the automorphisms $\pm I$ and the two can be placed with
+intersection of index two in each.
+
+If $d(Q)\ge B$, some neighbourhood $U$ of $Q$ has
+$\cM_n\cap U$ empty or equal to $\cJ(Q)\cap U$. In the latter
+case $d(Q)=B$ and every fibre on this piece has exactly two classes.
+\end{thm}
+
+\begin{thm}\label{th:count}
+Let $P\subset\cP_n$ be a compact polytope. Among marked integral
+Grams in $kP$, the count with a second class is
+$c(P)k^B+O_P(k^{B-1})$. Requiring an integral second class gives
+$\tfrac12 c(P)k^B+O_P(k^{B-1})$. At least three real classes occur
+only $O_P(k^{B-1})$ times. For rational $P$ all three counts are
+quasipolynomials for $k\ge1$. Page~\pageref{volume} gives $c(P)$.
+At $n=6$ both bounds for three classes are attained, even by
+four classes: that locus has dimension $B-1$, and for a suitable
+rational compact polytope $P$ and all large $k$ at least $ck^{B-1}$
+marked integral Grams in $kP$ have four integral classes, so the
+exponent $B-1$
+cannot be lowered (page~\pageref{four}).
+\end{thm}
+
+\op{How to read the paper}
+From the example on page~\pageref{normal} we turn to the upper bound
+and the classification, then to individual spectra and counting.
+Page~\pageref{cross} describes where two top families meet.
+Appendix~\ref{transfer} on page~\pageref{transfer} gives finite
+recovery for arbitrary free blocks. It is logically independent of
+the main text. The companion note \texttt{example-165.pdf} in the
+same archive treats the integral pair on page~\pageref{parity}
+by itself. No computer calculation is needed in the proofs.
+
+\pg
+\section{A pair with all the parameters}\label{normal}
+Use three coordinate blocks
+\[
+ X\ \big|\ (b,c)\ \big|\ (u,v,z),\qquad z\in\Z^{m-2}.
+\]
+The last tuple has length $m$ and $z$ is absent for $n=5$.
+For $\epsilon=\pm1$ let $L_\epsilon$ consist of the integer
+columns satisfying
+\begin{equation}\label{model}
+ X\equiv c\bmod2,\qquad
+ u\equiv X+c+\epsilon b\bmod4,\qquad v\equiv c\bmod4 .
+\end{equation}
+Use arbitrary real symmetric forms on the three blocks with no
+cross terms between blocks. Pull each such form back to $L_+$
+and $L_-$ using any fixed basis of each. This gives a space of
+pairs of dimension $1+3+T(m)=B$.
+
+\op{A length-preserving rule}
+Use the following sign changes, leaving the large block fixed.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & $X$ & $(b,c)$\\
+\midrule
+$b$ even & keep & keep\\
+$b$ odd, $c$ even & negate & negate\\
+$b$ odd, $c$ odd & negate & keep\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row, $2\epsilon b$ is a multiple of four. In the middle row $X,c$ are both even. In
+the last row $2X+2\epsilon b$ is divisible by four. The test
+survives reversal of the rule. This bijection preserves every block
+form and proves the theta identity.
+
+\op{There is no single isometry for the family}
+A linear map preserving all three blocks of forms fixes every
+coordinate square. It is diagonal with signs, and the products
+inside each block force a common sign there. The last congruence
+forces the signs on the two larger blocks to agree, by taking
+$c=v=1$. For $X=c=0$, $b=1$ these signs cannot interchange the two
+conditions on $u$. For a self-map take $X=c=1$, $b=0$ to see that
+the first sign must agree as well.
+
+Every other lattice isomorphism can therefore work only on a proper linear
+subspace of parameters. Removing the countable union of these
+subspaces leaves full measure. Finally $L_+\cap L_-$ imposes just
+$b$ even in either lattice. This proves the lower bounds, also at
+trace one since the excluded linear spaces have smaller sections.
+
+\pg
+\section{The local geometry of equality}\label{local}
+Wolpert's work on flat tori \cite{W} gives the generic uniqueness
+background. For the linear description of exceptional sets see also
+Nilsson, Rowlett and Rydell \cite[Proposition 6.5 in the preprint]{NRR}.
+We give the local argument on \emph{pairs}, since both projections
+and their relation will matter. The exceptional set can contain
+several different classes in a fibre, as in the six-dimensional
+examples of M{\aa}rdby, Rowlett and Rydell \cite{MRR}.
+
+\begin{lemma}\label{lem:local}
+Near any positive pair with equal theta functions the equality set
+is a finite union of rational linear families restricted to that
+neighbourhood. Each is the graph of a rational linear isomorphism
+between its two projections. Each admits a simultaneous matching
+of the integer vectors for all its pairs, as proved on
+page~\pageref{inverse}.
+\end{lemma}
+\begin{proof}
+The multiset of squared lengths is recovered by successively comparing
+least exponents as $t\to\infty$. Every shell is finite and only
+finitely many occur below any given bound. At the pair in question,
+freeze each pair of corresponding shells as lists of integer vectors.
+For a variable pair of forms require equal multisets on those two
+lists. This condition is a finite union of rational linear spaces,
+one for each matching of the lists.
+
+The successive intersections over initial segments stabilize.
+Indeed, a descending chain of finite unions of linear spaces
+stabilizes by induction on dimension. When an original component
+ceases to be contained in a term of the chain its intersection
+with that term is a finite union of smaller spaces. Apply induction
+on those and take the maximum over the original components.
+Thus finitely many original shells suffice to impose every frozen
+condition. Shrinking the neighbourhood, we discard the components
+of the resulting finite union that do not contain the pair.
+Near the pair, each of those shells remains isolated
+from the others as a group. This follows by continuity, using
+a common lower bound on the smallest eigenvalue to exclude all
+but finitely many vectors.
+
+An equality nearby must preserve these groups. Conversely the
+frozen matches on each surviving space give equality for all its
+positive pairs. To see injectivity of either projection, vary a
+putative one-sided kernel direction along a small interval. Each
+individual squared length on that side varies continuously in a
+fixed discrete set and so is constant. Polarization on the integer
+basis gives zero direction. Rationality follows from the equations.
+\end{proof}
+
+\op{Consequence}
+A nonempty relatively open patch of equal positive pairs in a
+linear space is enough. One of the local families must contain the
+whole space, since finitely many proper subspaces have empty interior.
+For an affine patch include its span, and hence scale.
+
+\pg
+\section{Maximal graphs and inversion}\label{inverse}
+Enlarge a given family to one of greatest dimension among those
+containing it. Call it $\cR$. One graph of Lemma~\ref{lem:local}
+contains it by the finite-union argument. By maximality this is
+$\cR$ itself. Thus $\cR$ is rational with isomorphic projections. Write products and inverses of
+pairs component by component.
+
+\op{Joint matching}
+There is a single bijection of integer vectors preserving the values
+of every pair of forms in the family, even indefinite ones.
+Indeed choose a positive pair outside all
+proper hyperplanes equating a value on one side to a value on the
+other. Here and below we omit only the hyperplanes that do not
+contain the entire family. Match the two lists of values at this
+point. Every matched equality holds throughout the space. In
+particular if one member of a pair is positive definite, so is the
+other. Its values on the integer lattice are nonnegative, so the
+form is semidefinite by homogeneity and continuity. A nonzero null
+direction would give infinitely many integer vectors of bounded
+value by rounding multiples of a vector on it.
+
+\op{Inversion}
+Poisson summation gives
+\[
+ \Theta_Q(t)=(\det Q)^{-1/2}t^{-n/2}\Theta_{Q^{-1}}(1/t).
+\]
+The asymptotic as $t\downarrow0$ gives equality of determinants
+and determines $n$. The two inverses have equal theta functions.
+Near a positive point in $\cR$ the inverses therefore lie in
+finitely many rational graphs. The preimage of one of them
+contains a relatively open subset. Indeed these preimages are
+closed locally and a finite union of closed sets of empty interior
+has empty interior. Clearing determinants in its linear equations
+shows that the inverses of \emph{all} positive points of $\cR$
+lie in that graph, say $\cV$.
+
+Repeat the argument on $\cV$. The resulting family contains
+$\cR$ and is equal to it by maximality. The two positive parts
+are thus inverse to each other. At any positive pair $G\in\cR$,
+differentiate $(G+tH)^{-1}$ once and twice. The results give
+\begin{equation}\label{triple}
+ \cV=G^{-1}\cR G^{-1},\qquad H G^{-1} H\in\cR\quad(H\in\cR).
+\end{equation}
+For the equality of tangent spaces use the derivative in both
+directions. The second assertion follows by multiplying the
+quadratic coefficient $G^{-1}HG^{-1}HG^{-1}$ on both sides by $G$.
+
+
+\pg
+\section{An algebra attached to one spectrum}\label{closure}
+If $G$ is a positive form and $W$ a space of forms containing $G$,
+identify $H$ with $G^{-1}H$. These operators are self-adjoint for
+$G$. Closure under $H G^{-1}H$ becomes closure under squares,
+equivalently under the Jordan product $X\circ Y=(XY+YX)/2$.
+The identity belongs to the algebra. By \eqref{triple} this
+holds on each projection of a maximal family, and its graph
+identifies the products. The determinants of $G+tH$ agree
+identically, since they agree on an interval. Hence paired
+operators have the same characteristic polynomial.
+
+\op{The space of coefficients}
+For one positive matrix $Q$ let $W(Q)$ be the smallest rational
+linear space containing it. Take a basis of the $\QQ$-span of
+its entries and use the corresponding rational coefficient
+matrices as generators. Every rational linear equation on $Q$
+holds on each generator, which proves minimality. We take real
+spans throughout.
+
+Choose a rational positive $G\in W(Q)$ by density. Let $\cJ(Q)$
+be the space of forms obtained by closing $W(Q)$ under $HG^{-1}H$.
+Put $d(Q)=\dim\cJ(Q)$. This takes at most $T(n)$ strict enlargements,
+adding the products of a basis by polarization. It uses only rational
+arithmetic once the coefficient matrices are given.
+
+\begin{lemma}\label{lem:closure}
+This closure is independent of the positive base point in $W(Q)$.
+It is contained in every maximal first projection through $Q$.
+For a maximal graph through $(Q,Q')$ the map of its projections
+takes $\cJ(Q)$ isomorphically to $\cJ(Q')$.
+\end{lemma}
+\begin{proof}
+The Jordan algebra formed with $G$ contains polynomials in each
+element. For another positive base $G_1$ the inverse of $Y=G^{-1}G_1$
+is such a polynomial. The identity
+\[
+ X Y^{-1}X=2X\circ(X\circ Y^{-1})-X^2\circ Y^{-1}
+\]
+shows closure with the other base. Reverse their roles. The
+containment now follows from rationality and \eqref{triple}.
+The rational graph and its inverse identify the coefficient
+spaces by minimality, and closing on the two sides respects the
+identification.
+\end{proof}
+
+\pg
+\section{Counting the available directions}\label{count}
+Work in an orthonormal frame for each of the two base metrics.
+Decompose the identity of the first algebra into as many nonzero
+orthogonal projections $e_i$ in it as possible. The other algebra
+inherits this decomposition, including the ranks $d_i$. Indeed
+a self-adjoint idempotent is an orthogonal projection and two such
+projections with zero Jordan product have orthogonal images, by
+taking traces. Maximality holds in both frames.
+
+\op{Extracting individual blocks}
+The algebra contains the diagonal and symmetric off-diagonal
+parts separately. For $i\ne j$ use
+\[
+\begin{aligned}
+ e_iXe_i&=2e_i\circ(e_i\circ X)-e_i\circ X,\\
+ e_iXe_j+e_jXe_i&=4e_i\circ(e_j\circ X).
+\end{aligned}
+\]
+A diagonal part is scalar on its block. Otherwise spectral
+projections there would split $e_i$, using polynomials on that
+block with identity $e_i$. If $b$ is a nonzero off-diagonal
+block, square its symmetric part to obtain $bb^t$ and $b^tb$.
+Both are nonzero scalars times the identity. Thus the ranks agree
+and $b$ is a rescaled isometry. Evaluation on a fixed nonzero
+vector is injective on this space of blocks. Its dimension is
+therefore at most the common rank.
+
+\op{A graph of projections}
+Join two indices when such a block occurs. Two successive edges
+with distinct endpoints give a third by taking a Jordan product,
+since the ordinary composition of the two maps is invertible.
+Each component is a clique of equal ranks. The product formulas
+give the same graph on both sides.
+
+A component of $k$ lines gives the full symmetric space on their
+sum, of dimension $T(k)$. Call it a \emph{free block}. For a
+component of $k$ projections of equal rank $d\ge2$ on $q_i=kd$
+coordinates the contribution is at most
+\[
+            k+d\binom{k}{2}\ \le\ dk^2/2\ \le\ q_i^2/4 .
+\]
+In particular its shape need not be determined. It will suffice
+to resolve one case with a plane of fixed shape.
+
+\pg
+\section{The possible large spaces}\label{large}
+Let $q$ be the total number of coordinates outside free blocks.
+The dimension is at most $T(n-q)+q^2/4$, since merging blocks
+increases the sum of either kind of bound. For $3\le q\le n$
+the right side is convex in $q$. Its gaps below $B$ at the
+endpoints are
+\[
+                  7/4,\qquad ((n-5)^2+3)/4 .
+\]
+The case $q=1$ is impossible. At $q=2$ the plane has just its
+fixed norm up to scale. Splitting the other coordinates costs
+too much, giving at most $1+T(n-3)+1$ directions.
+
+For $q=0$, four or more blocks give at most $T(n-3)+3$.
+This follows by moving coordinates one at a time from a smaller
+block to a largest one until only one remains in each smaller
+block. For three blocks with at most one line, the same argument
+leaves $1,2,n-3$ and equality forces precisely these sizes.
+Here is the resulting list when the dimension is at least $B$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Shape & Conclusion proved below\\
+\midrule
+One free block and one fixed norm on a plane & uniform\\
+One or two free blocks alone & uniform\\
+Three free blocks with two lines & uniform\\
+Free blocks of sizes $1,2,n-3$ & at most two classes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\op{Aligning matched forms}
+On a free block the two orthonormal frames can be made to agree
+for all paired forms. Indeed each elementary symmetric off-diagonal
+unit is matched up to sign by the extraction and square formulas.
+The product on a triangle makes the signs products of vertex
+signs. Take one vertex sign to be $1$ and use the incident signs
+for the others. This also works for two vertices. Correcting the
+basis signs identifies all forms. On a plane of fixed shape align
+the base norms by any isometry.
+
+We may therefore regard the two lattices as lying in the same
+real space. At this stage their rational structures might differ.
+An isometry preserving every matched form simultaneously will
+be called a \emph{common isometry}.
+
+
+\pg
+\section{Signs and rational blocks}\label{rational}
+Suppose all blocks are free. In the aligned space a complete list
+of values of the forms on a vector determines it up to independent
+block signs. In fact on a block the values determine the matrix
+$xx^t$ for its component $x$. Thus any linear change preserving
+all values everywhere acts by block signs. Counts in each sign
+orbit agree by the joint matching on page~\pageref{inverse}.
+
+\op{Putting the lattices over the same field}
+One lattice is contained in the union of the finitely many sign
+images of the other. Some intersection has full rank, since
+finitely many lower rank subgroups cannot cover a lattice, by
+counting in large boxes. Apply that sign on one side. The lattices
+are now commensurable and span the same rational space.
+
+Choose a rational positive base pair for the Jordan algebra.
+In either lattice basis, the part of the algebra commuting with all
+of it is defined by rational linear equations. Over the reals it is
+spanned by the projections on the free blocks. Choose a rational
+operator $C$ in this part whose scalar values distinguish the
+blocks. The failure of that condition is a finite union of proper
+hyperplanes, avoided by density.
+
+\op{Some signs may have to agree}
+Group the blocks according to the irreducible factors of the
+minimal polynomial of $C$ over $\QQ$. Projection onto each group
+is rational by the polynomial Chinese remainder theorem.
+If two rational vectors $x,y$ are in the same real sign orbit,
+they are in the same orbit under the signs on the groups.
+Indeed the projections onto the individual eigenvalues are
+polynomials in $C$ over a splitting field. Apply its automorphisms
+to the equations saying the projections of $y$ are $\pm$ the
+corresponding projections of $x$. The signs on a nonzero group
+must agree. On a zero group their choice is immaterial.
+
+Consequently equal counts hold for the grouped signs. With one
+group the lattices agree. With two, one lies in the union of the
+other and its reflection in one group of blocks. A group contained in a
+union of two subgroups lies in one of them, as seen by adding
+an element in each difference. Equal covolumes give equality
+after one fixed sign. This gives a common isometry. In the
+remaining case of three groups all three blocks are rational.
+
+At $n=5$ the planes of the $1,2,2$ splitting can be conjugate.
+They then constitute a single group, already covered above.
+Either rational plane can be taken first when both are rational.
+The fixed plane case has dimension seven here. In its proof and
+in distinguishing the two larger blocks from lines we use
+$n-2>2$ and $n-3>1$, respectively.
+
+\pg
+\section{One fixed plane norm}\label{plane}
+Suppose the algebra has one free block and one independent scalar
+norm on a plane. The two projections are rational on each side.
+Indeed the commuting part is again spanned by the two projections.
+Distinct conjugate eigenvalues of a rational operator have the same
+multiplicity, whereas our block sizes $n-2$ and $2$ differ.
+
+Project the aligned lattices onto the free block. The common values
+of all forms determine the projected vector up to sign and the
+squared norm of the planar component. Negation preserves the
+lattices and the latter norm. Hence the projected lattices agree,
+say with $D$, and over each $x\in D$ the two planar fibres have
+equal length lists. At $x=0$ the fibres are lattices in the plane.
+
+\op{Determining the kernel}
+In a binary lattice choose a shortest nonzero vector $v$ and write
+$a=|v|^2$. It is primitive. Extend to a basis $v,w$ and reduce $w$
+by multiples of $v$ and a sign so that
+\[
+ b=|w|^2\ge a,\qquad 0\le h=-2\langle v,w\rangle\le a.
+\]
+Any vector with absolute second coefficient at least two has squared
+norm at least $4b-h^2/a\ge4b-a>b$, by transverse projection.
+Thus $b$ is the next minimum after removing all multiples of $v$.
+The two minima are obtained from the counts. The covolume,
+read from Poisson summation, has square $ab-h^2/4$, giving $h$. The two kernels therefore agree after a planar
+isometry, that is, an orthogonal map of the plane. It need not be
+integral in the plane coordinates. Denote this common lattice by $K$.
+
+\op{All shifts at once}
+The cosets of $K$ are specified by maps $t,t'\colon D\to\R^2/K$,
+both homomorphisms. Poisson summation on each coset gives
+equality of the two sums
+\[
+ \sum_{v\in K^*}e^{-\pi s|v|^2}e^{2\pi i\langle v,t(x)\rangle}
+ \qquad(s>0,\ x\in D)
+\]
+with $t$ and $t'$. Separate successive exponents. On each dual
+shell the multisets of characters of $D$ agree. Indeed distinct
+characters are linearly independent. In a shortest nontrivial
+relation, translate by an element separating two characters and
+subtract a multiple of the original relation to shorten it.
+
+\pg
+\subsection*{Recovering a single planar map}\label{planarmap}
+Take the reduced basis $v,w$ above, now for $K^*$. Write the
+characters additively with values in $\R/\Z$. For the directions
+$v,w,-v-w$ the characters $A,B,C$ sum to zero.
+
+When $h=0$ the basis is rectangular. The characters on the basis
+are determined up to independent signs, and interchange if $a=b$.
+For $a<b$ first subtract the multiples of $v$ using the character
+at $a$. These changes are realized by isometries.
+
+When $h>0$ the multisets determine the three characters up to
+individual signs and permutations among ties in the following list.
+\[
+ \begin{array}{c|ccc}
+     &v&w&-v-w\\ \hline
+  \text{squared norm}&a&b&a+b-h
+ \end{array}
+\]
+Indeed the second coefficient of any vector through the last entry
+has absolute value at most one, since $4b-a>a+b-h$. For second
+coefficient $1$, only $w$ and $w+v$ qualify, by
+$|w+jv|^2=b+j^2a-jh$. If $a<b$, remove the multiples of $v$ as
+before. If $a=b$, the next positive multiple of $v$ beyond $v$
+has squared norm $4a$ and cannot enter. This includes the triple
+tie $h=a=b$.
+
+Every allowed permutation is realized by a dual isometry. The
+directions sum to zero, so the three lengths determine all inner
+products and any two directions form a basis. After such a
+permutation, the remaining choices of signs must preserve
+$A+B+C=0$. Unless all signs agree, one differs from the other
+two. The corresponding character is killed by two and its sign
+can be changed. One global sign is enough.
+
+We have obtained an orthogonal map $U$ preserving $K^*$, with
+$\langle Uv,t'(x)\rangle=\langle v,t(x)\rangle$ modulo one on a
+basis, for every $x$. It preserves $K$ by duality and takes the
+entire first lattice to the second when extended by the identity
+on the free block. This proves uniformity in the fixed-plane case.
+The rest of the proof involves only free blocks.
+
+\pg
+\section{Three free blocks and their cosets}\label{tags}
+Designate one rational block as target $V$, calling the other two
+the source. Let $s$ negate just the first source block. Work in
+the common coordinates from page~\pageref{rational}. We compare
+two lattices with equal counts in every orbit of block signs.
+
+At source zero the pure target lattices agree, say with $N$.
+Let $D,D'$ be the two projected source lattices. Symmetrize each
+lattice indicator by summing over all signs, including repeated
+points on the axes. The sums agree because the factor of repetition
+is the same on each orbit. At a fixed source point sum over target
+classes modulo $N$, using one representative of each occurring
+class. After removing a common factor we get
+\[
+               1_D+1_{sD}=1_{D'}+1_{sD'} .
+\]
+The source covolumes agree by the product formula with $N$.
+The union argument on page~\pageref{rational} permits one sign on
+the second lattice to arrange $D'=D$.
+
+\op{Tags}
+A tag is the class in $V/N$ specifying a fibre. The two tags are
+homomorphisms $t,t'$ on $D$. Write $[u]$ for the pair of values
+$u,-u$ counted with repetitions, and set $D_0=D\cap sD$.
+The original equality is equivalent to
+\begin{equation}\label{tags-eq}
+\begin{aligned}
+ {}[t'(y)]&=[t(y)] &&(y\in D\setminus D_0),\\
+ [t'(y)]\sqcup[t'(sy)]&=[t(y)]\sqcup[t(sy)] &&(y\in D_0).
+\end{aligned}
+\end{equation}
+The multiplicities on fixed points follow directly from
+symmetrization.
+
+\op{When $D$ is invariant and the target is a line}
+Measure the target in units of $N$, so the tags are in $\R/\Z$.
+Apply $\exp(2\pi i\,\cdot)$ and sum over the four entries in the
+second equality. Independence of characters on $D$ shows
+$t'\in\{t,-t,t\circ s,-t\circ s\}$, with the choice fixed throughout.
+Thus a common isometry exists. This argument uses the line to
+encode the entire tag in one character.
+
+
+\pg
+\section{When a source sign changes the projection}\label{line}
+In either remaining shape choose a line as target. Write $p,m'$
+for the source dimensions in increasing order, with $p=1$ or $2$. Use units with $N=\Z$.
+Assume $D_0\ne D$ and $t'\ne\pm t$ as maps. The three proper
+subgroups
+\[
+   D_0,\qquad D_+=\ker(t'-t),\qquad D_-=\ker(t'+t)
+\]
+cover $D$ by \eqref{tags-eq}.
+
+\op{The three-subgroup argument}
+No subgroup lies in the union of the other two, since then two
+proper subgroups cover the group. Choose an element unique to each.
+An element in a pairwise intersection must belong to the third,
+by adding an element unique to that third subgroup. All pairwise
+intersections thus equal the triple intersection $H$.
+If $x,y$ belong only to the first and $z$ only to the second,
+both $x+z$ and $y+z$ belong to the third. Thus $x-y\in H$.
+The same works for either other subgroup. The quotient by $H$
+has order four and three distinct subgroups of order two.
+
+Write $c,f$ for the binary characters on $D$ with kernels $D_0,D_+$.
+The third character is $c+f$. Since the circle has only one
+nonzero point of order two, we get identities modulo one
+\begin{equation}\label{linechar}
+ t'-t=f/2,\qquad t'+t=(c+f)/2,\qquad 2t=c/2 .
+\end{equation}
+On $D_0$ the tags are killed by two. Where $f=1$ on $D_0$ they
+differ, so \eqref{tags-eq} forces $t(sy)-t(y)=1/2$.
+This coset generates $D_0$. Thus
+\begin{equation}\label{diff}
+                 t\circ s-t=f/2\quad\text{on }D_0 .
+\end{equation}
+
+\op{Uniqueness for a fixed first member}
+This determines $f$ on an index-two subgroup. Any two extensions
+to $D$ differ by zero or $c$, giving equal or opposite tags for
+the second member by \eqref{linechar}. Hence there is at most
+one other sign class. For either pure source subgroup
+$D_i$ (intersection with just block $i$), both $c$ and $f$ vanish,
+by $sy=\pm y$ there and the displayed equations.
+
+\pg
+\subsection*{The finite group joining the source blocks}\label{glue}
+Let $P_1,P_2$ be the source projections of $D$, and put
+$A=D/(D_1+D_2)$. Projection induces isomorphisms from $A$ to
+$P_i/D_i$. Indeed a lift of a point of $D_i$ differs from its
+pure lift by a vector in the other pure subgroup. Thus $D$
+describes the graph of an isomorphism between the two quotients.
+
+For $y=(y_1,y_2)\in D$ one has $sy\in D$ exactly when
+$(2y_1,0)\in D$. Thus $D_0$ is the preimage of $A[2]$, the
+subgroup killed by two. In particular $|2A|=2$. The finite
+abelian group $A$ has one cyclic factor of order four and the
+others, if any, of order two. The independent characters $c,f$
+on $A$ require at least two generators. This is impossible if
+$p=1$. Thus a second singleton block implies uniformity.
+When $p=2$ we have proved
+\[
+            A\simeq\Z/2\Z\oplus\Z/4\Z,\qquad m'=m=n-3 .
+\]
+
+\op{Choosing bases}
+Use the elementary divisor theorem on both projected lattices.
+Any remaining isomorphism of the small quotient lifts on the
+plane. Indeed its matrix in the order two, order four coordinates
+has the shape
+\[
+           \begin{pmatrix}1&j\\2k&e\end{pmatrix},
+ \qquad j,k\in\{0,1\},\quad e\equiv\pm1\bmod4.
+\]
+The product of a lower shear by $2k$ and an upper shear by $j$
+has bottom-right entry $1+2kj$. Composing with a sign on the
+second input achieves either odd residue and keeps the top row
+modulo two. These changes lift to unimodular matrices. We arrive at
+\[
+ D=\{(b,c_*,u,v,z)\in\Z^{2+m}: u\equiv b\bmod2,\
+                                     v\equiv c_*\bmod4\}.
+\]
+Write $c_*$ for the coordinate formerly called $c$ in \eqref{model}
+to distinguish it from the character $c$. The character $c$ is
+$c_*\bmod2$, and $f$ is $b$ or $b+c_*$ modulo two.
+
+\pg
+\subsection*{Removing the remaining choices}\label{normalproof}
+To determine the tag on the pure axes take any $y\in D_0$.
+The equations $2t(y)=0$ and \eqref{diff} show
+\[
+             t(y-sy)=t(y+sy)=b/2\pmod1 .
+\]
+Here $y-sy$ doubles the plane coordinates, and $y+sy$ doubles
+the last block. We may vary $b$ and even $c_*$ arbitrarily, or
+$u$ and even $v$ arbitrarily, using $u\equiv b\bmod2$. In their
+respective blocks write $e_j$ for the coordinate vectors. Thus
+\[
+ t(2e_b)=t(2e_u)=1/2,\qquad t(4e_{c_*})=t(4e_v)=0 .
+\]
+Each extra generator in $z$ could still have value $1/2$.
+For each such generator add twice its coordinate to $u$. This
+unimodular shear of the large block preserves $D$ and changes
+that tag by $1/2$. It removes the unwanted value from \emph{both}
+tags, since $f$ vanishes on the pure subgroups.
+
+Together with the pure generators it remains to consider
+\[
+       g=(1,0,1,0,0),\qquad w=(0,1,0,1,0).
+\]
+The final zero denotes the full extra tuple. The tags on $g$
+differ by $1/2$ and are killed by two. The tags on $w$ are each
+$\pm1/4$. Negate $b$ in the common coordinates if needed to
+arrange $t(g)=0$. This works since $t(2e_b)=1/2$.
+Choose the line orientation on each member to give $-1/4$ on $w$.
+All pure values remain fixed. The resulting two tags are
+\[
+                 t_\epsilon=(u-\epsilon b-c_*)/4\pmod1 .
+\]
+Measuring the target coordinate in quarter units gives exactly
+\eqref{model}, including $X\equiv c_*\bmod2$.
+
+This completes the classification of nonuniform linear families
+of dimension at least $B$. A maximal family containing one must
+be nonuniform. The preceding dimension count and uniform cases
+force equality, so the family was already maximal. The normal
+form concerns independent markings of the two members. It does
+not require a unique common placement.
+
+
+\pg
+\section{A decision for an individual form}\label{algorithm}
+We now allow a completely arbitrary positive real Gram $Q$.
+Choose any partner and a maximal graph containing the pair.
+If the two are not isometric the family is nonuniform. By
+Lemma~\ref{lem:closure} this already proves uniqueness when
+$d(Q)>B$. When $d(Q)=B$ it shows that \emph{every} nonisometric
+comparison has the same first projection, namely $\cJ(Q)$.
+It must be the space on three free rational blocks of sizes
+$1,2,m$.
+
+\op{When the blocks exist}
+Fix a rational positive base $G$ in $W(Q)$. Recover the blocks
+as described on page~\pageref{algend}. Failure gives one class.
+Write $E$ for the projection onto the line and $P$ for projection
+onto the plane, using either plane if $m=2$. Both are taken along
+the other blocks, in the original integer basis.
+
+\begin{prop}\label{prop:criterion}
+Suppose $d(Q)=B$ and the indicated blocks exist.
+There are two classes precisely when $U=4E$ and $V=4P$ are
+integral and their reductions modulo two satisfy
+\begin{equation}\label{two}
+  \rk\bar U=1,\qquad \rk\bar V=2,\qquad
+           \bar V(\ker\bar U)=\im\bar U .
+\end{equation}
+Take any column $u$ of $U$ nonzero modulo two and any row $v$
+of $V$ independent modulo two of the row space of $U$. The other
+Gram is
+\[
+                  S^tQS,\qquad S=I+uv/2 .
+\]
+\end{prop}
+
+\op{Why no further class can occur}
+All partners can be aligned with the first lattice on the very
+same split space. For an isometric partner simply use an isometry.
+For any other partner use the alignment on page~\pageref{large}.
+The three blocks of the first projection are intrinsic, as the
+minimal projections in its commuting part. Thus these partners
+all have the same counts on block sign orbits. The argument on
+pages~\pageref{tags}--\pageref{line} gives at most two sign classes and thus at most
+two isometry classes.
+
+\pg
+\subsection*{Proof of the test}\label{binary}
+\op{Necessity}
+Use an integer basis of $L_+$ with parameters $(x,b,c,y,w,z)$
+given by
+\begin{equation}\label{basis}
+ X=2x+c,\qquad u=2x+b+2c+4y,\qquad v=c+4w .
+\end{equation}
+Here $u,v$ denote the model coordinates only. Projecting onto
+the line and plane gives in this basis
+\[
+\begin{aligned}
+ 4E(x,b,c,y,w,z)&=(4x+2c,0,0,-2x-c,0,0),\\
+ 4P(x,b,c,y,w,z)&=(-2c,4b,4c,-b-c,-c,0).
+\end{aligned}
+\]
+These satisfy \eqref{two}. Modulo two the complementary projection
+multiplied by four is $\bar V+\bar U$, with the same rank as
+$\bar V$ and the same action on $\ker\bar U$. This follows since
+the image there already contains $\im\bar U$. The criterion is
+invariant under integral changes of basis. The normal form on
+page~\pageref{normalproof} therefore proves necessity.
+
+\op{Sufficiency}
+Resume the notation of Proposition~\ref{prop:criterion}. We have
+$vu=0$ since $VU=0$. Write $\bar U=\bar u\,c$ for a nonzero
+binary row $c$. On its kernel, $\bar Vx=\bar u\,\bar v x$.
+Indeed every row restricted there is zero or the same nonzero
+functional and the image is the line of $\bar u$. Thus $S$ has
+determinant one and
+\[
+ S\Z^n=\{x+(vx\bmod2)u/2:x\in\Z^n\}.
+\]
+For the equality use $vu=0$ to absorb the integer multiples of
+$u$ in either direction.
+
+Map $x\in\Z^n$ to the new lattice as follows. Keep it fixed for
+$vx$ even. Otherwise negate the line if $cx=1$ and negate the
+plane if $cx=0$. The respective changes are $-Ux/2$ and $-Vx/2$,
+both congruent in the designated case to $u/2$ modulo $\Z^n$.
+Each change preserves every block form.
+
+\pg
+\subsection*{The inverse map and the block search}\label{algend}
+To read the same rule on the new lattice lift $c$ to any row of
+$U$ nonzero modulo two. Its value changes by an even integer on
+adding $u/2$, since $Uu=4u$. The value of $v$ does not change.
+The two sign operations preserve both tests since each row is
+fixed or negated under each operation. Also $Vu=0$. Applying the
+rule on the new lattice returns an integer vector in each case.
+Thus the switch is bijective.
+
+No common isometry carries the two lattices to one another.
+Modulo global negation, the options are identity, line sign,
+plane sign or their product. Intersection with the original
+lattice has index $1,2,4,4$ respectively, using the ranks
+modulo two of $2(I-\sigma)$ for the respective signs $\sigma$. The line sign gives
+$\ker c$ modulo two, whereas $S$ gives $\ker\bar v$. These are
+different.
+
+Even at the particular $Q$ any isometry would work on all of
+$\cJ(Q)$. Indeed an integer basis change realizing it satisfies
+a rational linear identity $R^t S^t Q S R=Q$, with $R$ integral
+unimodular. It extends to $W(Q)$ and hence to its closure, since
+the resulting rational map $SR$ preserves $G$ as well.
+Likewise any automorphism of the first member preserves the free
+blocks of forms pointwise. Only the central signs preserve the
+lattice. The second has the same property by symmetry and
+Lemma~\ref{lem:closure}. This proves Proposition~\ref{prop:criterion}.
+
+\op{An exact block search}
+Solve $XA=AX$ over $\QQ$ for all generators $A=G^{-1}H$ with $H$
+in a rational basis of $W(Q)$. Commuting with them implies commuting
+with all Jordan products. In the required shape the full commutant
+is exactly the span of the three projections. If it has dimension
+three with basis $X,Y,Z$, try $X+jY+j^2 Z$ for $j=0,\ldots,6$.
+For each pair of blocks the two scalar values coincide for at most
+two choices. Thus some choice separates all three. Check for three
+distinct rational eigenvalues and the required orthogonal
+projections and ranks. Conversely, finding such projections forces
+the free blocks. Commuting forces every operator to be block
+diagonal, and the space of forms there has dimension $B$.
+
+
+\pg
+\section{Keeping every partner in view}\label{compact}
+We have so far studied a neighbourhood of a \emph{pair}. Passing
+to the set of individual spectra requires a compactness argument.
+
+\begin{lemma}\label{lem:finite}
+On a compact subset $K$ of the positive cone, finitely many
+rational linear graphs give representatives of all partners up
+to isometry. For any two graphs on the list there are only
+finitely many integral basis changes to test for isometry on
+$K$ where both graphs apply. Both assertions still hold after
+enlarging each graph to any maximal family containing it.
+\end{lemma}
+\begin{proof}
+In this proof the length of $x$ is the norm $Q[x]^{1/2}$.
+On $K$ the shortest length is bounded below by a constant
+$\delta>0$. For all large $R$ there are at least $cR^n$ points
+of length at most $R$, by fitting a box in the ball in marked
+coordinates. Here $c$ is independent of the input. Both estimates
+carry over to every partner.
+
+In a proper linear subspace there are at most $O_\delta(R^{n-1})$
+such points, by placing disjoint open balls of radius $\delta/2$
+in the subspace. Thus every partner has $n$ independent vectors
+of uniformly bounded length. Their sublattice has bounded
+covolume. The partner has the input covolume, bounded below by
+compactness. Hence the index is bounded.
+
+In the basis of these $n$ vectors every possible extension of
+index $j$ lies between $\Z^n$ and $\frac1j\Z^n$. There are
+finitely many such extensions. Choosing a basis for each gives
+uniformly bounded bases for the partners. Since the determinants
+are bounded below, the corresponding positive Grams lie in a
+common compact set.
+
+On these two compact sets equality is closed by uniform Gaussian
+convergence at each positive time. Apply Lemma~\ref{lem:local}
+and a finite subcover. We may use the full linear graphs obtained,
+and enlarge them if desired. Each still has corresponding
+positive parts by the joint matching on page~\pageref{inverse}.
+The intersection of $K$ with each enlarged domain is compact,
+and thus its linear image is compact in the positive cone. The columns of any isometry between two such images have
+bounded integer coordinates by the upper and lower eigenvalue
+bounds. This gives the last assertion. Include the identity graph
+when comparing to the input.
+\end{proof}
+
+\pg
+\subsection*{From the graphs to the exceptional set}\label{geometry}
+By Lemma~\ref{lem:finite}, over a compact window we need only the
+projections of finitely many nonuniform graphs. In each remove
+the linear subspaces where some basis change makes the partner
+isometric to the input. These are proper subspaces cut out by
+rational equations. Thus the exceptional set is covered locally
+by finitely many spaces of dimension at most $B$. Countably many
+windows cover the cone, giving the upper bound in
+Theorem~\ref{th:main}. In the trace-one slice every nonempty
+section has dimension one less. The construction on
+page~\pageref{normal} supplies both lower bounds.
+
+\op{Two facts about maximal graphs}
+Write $T$ for the map from the first projection of a maximal
+family to its second projection.
+
+\begin{lemma}\label{lem:continue}
+Let $Q$ be a positive point of the first projection of a maximal
+family and let $U\in\GL_n(\Z)$ satisfy $T(Q)=U^tQU$. Then
+$T(H)=U^tHU$ for every $H\in\cJ(Q)$. In particular, if $\cJ(Q)$
+is the whole first projection, then the family is uniform.
+\end{lemma}
+\begin{proof}
+The forms $H$ of the first projection with $T(H)=U^tHU$ make up a
+rational linear space containing $Q$, hence $W(Q)$. Fix a rational
+positive $G\in W(Q)$. By \eqref{triple},
+$T(HG^{-1}H)=T(H)T(G)^{-1}T(H)$, and $H\mapsto U^tHU$ satisfies
+the same identity. Hence that space is closed under
+$H\mapsto HG^{-1}H$ and contains $\cJ(Q)$.
+\end{proof}
+
+\begin{lemma}\label{lem:onepartner}
+Let two maximal nonuniform families have the same first projection
+$S$ of dimension $B$, with maps $T$ and $T'$. Then
+$T'(H)=V^tT(H)V$ on $S$ for one $V\in\GL_n(\Z)$.
+\end{lemma}
+\begin{proof}
+Choose a positive $Q\in S$ outside all proper rational subspaces
+of $S$. Such points have full measure. Then $W(Q)=S$, and
+$\cJ(Q)=S$ by Lemma~\ref{lem:closure}, so $d(Q)=B$. By
+Lemma~\ref{lem:continue} neither $T(Q)$ nor $T'(Q)$ is isometric
+to $Q$. A fibre with $d=B$ has at most two classes, by
+page~\pageref{algend}. So $T'(Q)=V^tT(Q)V$ for some $V$. This
+rational identity holds on $W(Q)=S$.
+\end{proof}
+
+\op{The local conclusion in Theorem~\ref{th:intrinsic}}
+Choose $K$ with $Q$ in its interior. A nonuniform graph of
+dimension below $B$ could have a projection through $Q$ even
+if $d(Q)\ge B$. To avoid this issue enlarge each such graph to
+a maximal one \emph{before} applying the finite description.
+These extensions remain nonuniform and are covered by
+Lemma~\ref{lem:finite}. For $Q_1\in K$ the classes in its fibre
+are that of $Q_1$ and those of $T_i(Q_1)$ for the listed
+nonuniform graphs whose first projection contains $Q_1$.
+
+All projected spaces missing $Q$ can now be discarded in a small
+neighbourhood $N$. Each remaining nonuniform projection contains
+$\cJ(Q)$ by Lemma~\ref{lem:closure} and has dimension at most $B$.
+If $d(Q)>B$ none remains, and $\cM_n\cap N$ is empty. Let
+$d(Q)=B$. Then each remaining projection equals $\cJ(Q)$. If none
+remains, $\cM_n\cap N$ is again empty. Otherwise $T_i(Q)$ is not
+isometric to $Q$ by Lemma~\ref{lem:continue}. Only finitely many
+basis changes can be isometries between a point of $K\cap\cJ(Q)$
+and its image under $T_i$, by Lemma~\ref{lem:finite}. Each gives
+a proper rational subspace of $\cJ(Q)$ that misses $Q$. Shrinking
+$N$, every point of $\cJ(Q)\cap N$ has the nonisometric partner
+$T_i$, so $\cM_n\cap N=\cJ(Q)\cap N$. By Lemma~\ref{lem:onepartner}
+all remaining graphs give one partner up to a fixed change of
+basis, so every fibre on this piece has exactly two classes.
+
+\op{Three or more classes}
+Thus in each window three classes require a projection of
+dimension below $B$ or the intersection of two different
+$B$-planes, by Lemma~\ref{lem:onepartner}. This proves the upper
+bound $B-1$ by countable covering. The quotient cannot raise
+dimension.
+
+\pg
+\subsection*{Dimensions on the space of tori}\label{metric}
+The parameter count has a direct interpretation without markings.
+Use the smooth Riemannian metric
+\[
+          \langle H,K\rangle_Q=\tr(Q^{-1}H Q^{-1}K)
+\]
+on the positive cone and its quotient distance on isometry classes.
+It is invariant under real changes of basis. Locally the distance
+is comparable with Euclidean distance in matrix coordinates.
+
+\op{Passing to the quotient}
+A compact neighbourhood of $Q$ meets only finitely many of its
+translates by integral basis changes, by the same column bound as
+on page~\pageref{compact}. Therefore a sufficiently small ball has
+only the stabilizer of its centre to consider for its internal
+quotient distances. Indeed a translate with sufficiently small
+distance between two points of the ball must move the centre
+by less than three times the diameter. On a smaller closed ball
+all remaining translates stay a positive distance away.
+The quotient is locally by a finite group of isometries.
+Such a quotient preserves Hausdorff dimension. The projection
+is Lipschitz, and a covering ball downstairs lifts to at most
+the group order of balls of the same radius around lifts of
+its centre. Use a countable collection of these neighbourhoods.
+
+\op{Fixing volume}
+Multiplying a positive matrix by the unique scalar giving
+determinant one maps the trace-one slice smoothly onto the
+determinant-one slice. Its inverse divides by the trace.
+Both are locally Lipschitz in smooth coordinates. The
+exceptional set is invariant under common scaling, and equality
+of spectra already forces equality of determinants. Thus
+the dimension $B-1$ on the trace slice carries over to volume
+one, and to every other prescribed volume. Using dual lattices
+for tori changes coordinates by inversion, also a smooth map
+with smooth inverse.
+
+The next two sections return to \emph{marked} matrices.
+In particular, they count different integral changes of basis
+inside a window as different points whenever their matrices differ.
+
+\pg
+\section{An arithmetic distinction between the two members}\label{parity}
+In the normal basis \eqref{basis} write $Q$ for the first Gram
+and $H$ for the form on the last block in the ambient coordinates.
+For the second member replace $b$ by $-b$ in the formula for $u$
+only. Thus its Gram is obtained by the substitution
+\[
+                          y\longmapsto y-b/2 .
+\]
+This substitution is rational, so it makes sense also for
+investigating integrality in the lattice basis. By multiplying
+columns of \eqref{basis} one obtains
+\[
+\begin{array}{ll}
+ Q_{yy}=4Q_{yb}, & Q_{yx}=2Q_{yb},\\
+ Q_{yw}=4Q_{bw}, & Q_{yz}=4Q_{bz},\\
+ Q_{yc}=2Q_{yb}+Q_{bw}, & Q_{yb}=2Q_{xb}.
+\end{array}
+\]
+For instance $Q_{bw}=4H_{uv}$ and $Q_{yc}=8H_{uu}+4H_{uv}$.
+The $z$ equation holds coordinate by coordinate. One further
+identity, in which the line weight cancels, is
+\[
+                      2Q_{xc}-Q_{xx}=Q_{yb}+Q_{bw}.
+\]
+
+Suppose $Q$ is integral. The $bb$ entry changes by
+$-Q_{yb}+Q_{yy}/4=0$. The other entries in row $b$ change by
+$-Q_{yj}/2$ for $j\ne b$, and likewise for the column. Only $bc$
+can become nonintegral. Thus the second member is integral
+precisely when
+\begin{equation}\label{even}
+           Q_{bw}\equiv0\pmod2 .
+\end{equation}
+This is one congruence. It is equivalent to $Q_{xx}$ even by
+the last identity and $Q_{yb}=2Q_{xb}$. It is nontrivial. In the three blocks of the
+ambient space choose respectively the forms
+\[
+ \frac14,\qquad
+ \begin{pmatrix}1&-1/4\\-1/4&3/4\end{pmatrix},\qquad
+ \begin{pmatrix}1&1/4\\1/4&1\end{pmatrix}\oplus I_{m-2}.
+\]
+They are positive and give an integral first Gram $Q_*$ with
+$Q_{xx}=5,\ Q_{bw}=1$. The second has $bc$ entry $-5/2$.
+No integral change of basis can turn it into an integral Gram.
+In particular these two are nonisometric. Both have integer
+squared lengths, which is weaker than integral inner products.
+
+For $n=5$ the determinant of $Q_*$ is $165$. The companion note
+\href{example-165.pdf}{\texttt{example-165.pdf}} in the same
+archive solves the inverse problem for this pair directly, for
+arbitrary real competitors. Counting positive eigenvalues with
+multiplicity, the first 79 determine the pair when the volume is
+given. Without the volume, 95 leave finitely many classes and 133
+leave only the pair. These counts are best possible for these
+data. The note does not use the classification of this article.
+Its tables list twice the Grams.
+
+\pg
+\section{Counting marked integral examples}\label{volume}
+For a rational subspace $S$ write $\Lambda_S$ for its lattice
+of symmetric matrices with integer entries. Normalize volume on
+$S$ by giving a fundamental parallelepiped of $\Lambda_S$ volume
+one. Let $\mathcal E$ consist of the distinct first projections
+of the normal family under integral changes of basis. Set
+\[
+ c(P)=\sum_{S\in\mathcal E}\operatorname{vol}_S(P\cap S),
+\]
+using $B$-dimensional volume, zero in lower dimension.
+
+\op{Finiteness}
+In Lemma~\ref{lem:finite} use a larger compact window with $P$
+in its interior. For each $S$ meeting $P$, a relatively open
+neighbourhood in $S$ inside this window contains a full-measure
+set of forms with a nonisometric partner. Finitely many projected
+spaces of dimension at most $B$ cover that set. One must equal
+$S$. Thus only finitely many summands meet the window $P$,
+including possible contacts at its boundary.
+
+\op{Proof of the leading terms}
+Work with the finitely many enlarged graphs from
+page~\pageref{geometry}. Distinct projected $B$-planes intersect in
+dimension at most $B-1$. Remove the smaller projected spaces, these
+intersections, and the finitely many subspaces giving isometries to
+the input. The removed sets contain only $O_P(k^{B-1})$ integer
+matrices in $kP$ after scaling. This follows by a lattice basis
+bound within each rational subspace.
+
+Every remaining point of a relevant $B$-plane has exactly two
+classes, by the graph comparison on page~\pageref{geometry}.
+For an integral input the other class is integral precisely on
+an index-two sublattice of $\Lambda_S$ by \eqref{even} and the
+example $Q_*$. The result survives changes of basis on either side.
+Counting translates of a bounded fundamental parallelepiped in
+$k(P\cap S)$ gives its normalized volume times $k^B$, with error
+$O_P(k^{B-1})$ from cells meeting the boundary. For the index-two
+sublattice the volume term is halved. A lower-dimensional section
+contributes only to the error, by the same bounded-cell argument.
+Summing proves the three estimates of Theorem~\ref{th:count}.
+
+
+\pg
+\subsection*{Why the exact counts are quasipolynomials}\label{quasi}
+Recall that a quasipolynomial uses a fixed polynomial on each
+residue class modulo a fixed positive integer. We give the details
+here since the condition on the second lattice involves the
+denominators of the graph, and since competitors may coalesce.
+
+\op{Reduction to ordinary lattice point counts}
+On a rational polytope the comparison with one graph is membership
+in its rational domain minus finitely many rational subspaces.
+The additional integrality test is membership in a sublattice of
+finite index in that domain's integer lattice. Indeed the graph
+map has bounded denominators there. To count three classes, take
+two graphs on their common domain, remove all isometries to the
+first member and to each other using Lemma~\ref{lem:finite}, and
+take the union over choices. This also covers fibres larger than
+three. All these tests are invariant under positive rescaling,
+apart from the integrality tests which we impose on the actual
+integer point after scaling.
+
+Inclusion and exclusion leaves a finite signed sum of counts of
+dilated rational polytopes in fixed lattices. Intersecting a
+rational subspace with a finite-index lattice condition again
+gives a lattice of full rank in the subspace. No formula for an
+effective finite list of charts is required.
+
+\op{A proof for the dilations}
+Triangulate a rational polytope into rational simplices, for example
+by the barycentric subdivision using its faces. Intersections are
+faces, so it suffices to count a closed $j$-simplex. Choose a
+common integer $h>0$ taking all vertices $p_i$ to lattice points.
+The cone generated by the independent $(hp_i,h)$ has at height
+$k$ precisely the $k$th dilation. Each lattice point in that cone
+is uniquely a sum of a lattice point of the parallelepiped with
+generator coefficients in $[0,1)$ and a nonnegative integer
+combination of the generators.
+
+A parallelepiped point has integral height $0\le a<(j+1)h$.
+For $k\equiv a\bmod h$ it contributes
+$\binom{(k-a)/h+j}{j}$ and elsewhere zero. This polynomial
+also gives zero for the early terms $0<k<a$, since the upper
+entry then lies between zero and $j-1$. This proves the assertion
+for all positive integers, completing Theorem~\ref{th:count}.
+
+\pg
+\subsection*{Where two largest families meet}\label{cross}
+Away from finitely many rational spaces of dimension at most
+$B-1$ in each compact window, $\cM_n$ is precisely the union
+of the positive parts of the planes of $\mathcal E$. They
+form a single orbit under basis changes. Every point of the
+union outside those exceptions has exactly two classes and
+lies on just one local sheet, by page~\pageref{volume} applied in a larger window.
+
+\op{The size of the crossing set}
+Call a point of $\cM_n$ a \emph{crossing point} if no neighbourhood
+of it meets $\cM_n$ in an open subset of a single $B$-plane. The
+points of $\cM_n$ lying only on smaller families are included;
+they lie in the same exceptional subspaces. The set of crossing
+points has dimension \emph{exactly} $B-1$ for every $n\ge5$. The
+preceding paragraph gives the upper bound. For the lower bound we give two different planes with
+a common $(B-1)$-dimensional piece of nonisometric pairs.
+
+Return to \eqref{model} and use these new coordinates on $L_\epsilon$.
+\[
+ (X',b',c',u',v',z')=(b,X,X+c-b,-\epsilon v,-\epsilon u,-\epsilon z).
+\]
+This is unimodular and maps $L_\epsilon$ onto itself, an
+automorphism of the lattice that does not respect the splitting.
+Indeed
+$X'\equiv c'\pmod 2$ and
+\[
+ -\epsilon u\equiv X+c-b,\qquad
+ -\epsilon v\equiv X'+c'+\epsilon b'\pmod 4
+\]
+by $X\equiv c\pmod 2$. Thus arbitrary block forms in the primed
+coordinates also give the normal pair. Their pullbacks to the
+ambient space agree on both sides, since only a whole-block
+sign depends on $\epsilon$.
+
+\op{The intersection}
+Write $t=c-b$. In the coordinates $X,b,t$ the old splitting
+makes $X$ orthogonal to $b,t$, while the new one makes $b$
+orthogonal to $X,t$. The remaining block is unchanged as a
+space. Hence the two distinct $B$-planes meet in the forms
+with three orthogonal lines and one free $m$-block, of
+dimension $3+T(m)=B-1$.
+
+No single isometry exchanges the lattices throughout this
+intersection. It would act by signs on $X,b,t$ and a sign on
+the last block. Fix the latter positive by global negation.
+Since $v\equiv b+t\pmod 4$ for arbitrary $b,t$, both their
+signs are positive. Now take $X=c=0$, $b=1$, which makes the
+two conditions on $u$ incompatible. The compact basis test
+therefore gives a relatively open piece with no isometry.
+Both sheets remain in $\cM_n$ near each such point. They
+provide the \emph{same} partner on their intersection, so a
+crossing by itself does not supply a third class. At a generic
+point of the intersection, $W(Q)$ is the whole intersection,
+which is already closed under the operation on
+page~\pageref{closure}. Thus $d(Q)=B-1$ there, as
+Theorem~\ref{th:intrinsic} requires.
+\pg
+\subsection*{Four classes in dimension six}\label{four}
+For $n\ge6$ put $D=T(n-4)+6$. There is a $D$-dimensional piece
+of the locus with \emph{at least four} classes. For a suitable
+rational compact polytope $P\subset\cP_n$ such examples with
+all four Grams integral occur at least $c k^D$ times in $kP$
+for all sufficiently large $k$, with $c>0$. Small dilates may
+contain no integral example, which is why $k$ must be large. At
+$n=6$ we have $D=9=B-1$.
+Thus for $n=6$ the bounds for three classes are attained: on an
+open piece of a rational nine-dimensional subspace every Gram has
+at least four classes, and $d(Q)=9$ at its generic points. The
+hypothesis $d\ge B$ in Theorem~\ref{th:intrinsic} cannot be
+weakened, and the exponent $B-1$ in Theorem~\ref{th:count} cannot
+be lowered. The upper bound $O_P(k^{B-1})$ holds for every compact
+polytope, the lower bound for the polytope constructed here.
+
+\op{The lattices}
+Use three free orthogonal blocks of sizes $2,2,n-4$ and write a
+vector as $(x,y\,|\,z,t\,|\,u,v,w)$, where $w$ may be empty.
+Take four sublattices $L_{ij}$ of $\Z^n$, for $i=0,2$ and
+$j=1,3$ independently, defined by
+\[
+\begin{aligned}
+ z&\equiv x,& t&\equiv y &&\pmod 2,\\
+ u&\equiv z+t+(i-1)y,& v&\equiv jy+z-x &&\pmod 4 .
+\end{aligned}
+\]
+Each has index $64$. All have equal counts in every block-sign
+orbit. Indeed the pairs $(x,y),(z,t),(u,v)$ must have common
+parity $(a,b)$ or the count is zero.
+Halve the two mod-four errors and reduce modulo two. Negating
+the last block adds $(a,b)$ and negating the first adds
+$(b,a+b)$. For $(a,b)\ne0$ these form a binary basis, so exactly
+two of the eight signs give membership, counting repetitions.
+For $(a,b)=0$ the equations are independent of $i,j$.
+Summing over a shell gives the same theta function for all four.
+
+\op{Why four classes persist}
+No block sign takes one to another. Fix the middle sign positive
+by global negation. On $(1,0\,|\,1,0\,|\,1,0,0)$ the last two
+congruences then force both remaining signs positive. The vector
+$(0,1\,|\,0,1\,|\,i,j,0)$ detects the two labels.
+
+For any two members each integral basis change imposing isometry
+cuts out a proper linear subspace, since a map preserving all
+block forms is a block sign. Special block forms, for instance
+diagonal ones, do carry such extra isometries. Only finitely many changes matter
+on a compact positive box, by the column bound on
+page~\pageref{compact}. A smaller rational box avoids them all.
+Its image in a fixed basis of $L_{01}$ has dimension $D$ and
+lies inside some rational $P$. Each integral block tuple in the
+dilated box gives a distinct marked Gram and three integral
+partners. Counting these tuples proves the lower bound.
+For rationally independent block entries, $W(Q)$ is the whole
+block space in the chosen basis. It is already closed under
+the operation on page~\pageref{closure}. Thus $d(Q)=D$, and at $n=6$
+the threshold in Theorem~\ref{th:intrinsic} cannot be lowered.
+\pg
+\section{Sharpness with few independent numbers}\label{examples}
+Let $D=\diag(1,2,\ldots,n)$ and let $N$ have all entries one
+within the three blocks $1,2,m$ and zero between blocks. Use the
+ambient form
+\begin{equation}\label{irrational}
+                         I+\sqrt2 D+\sqrt3 N .
+\end{equation}
+It is positive since $N$ is positive semidefinite. The three
+coefficient matrices are independent and remain so when pulled
+back to $L_+$ in the integral basis \eqref{basis}. The rational
+rank of the entries is exactly three, since $1,\sqrt2,\sqrt3$
+are rationally independent.
+
+\op{Three different outcomes from the same recipe}
+In ambient coordinates take $I$ as base. The Jordan algebra
+contains all coordinate projections by interpolation in $D$.
+Extracting the off-diagonal entries of $N$ therefore gives the
+three free blocks. Changing to the basis of $L_+$ merely conjugates
+the operators. On that lattice \eqref{irrational} has exactly two
+classes in its fibre by the normal form and the test. Both have
+automorphism group $\{\pm I\}$. In particular they are irreducible
+as orthogonal sums of integral subgroups, since a nontrivial such
+splitting would give another sign.
+
+On the ordinary coordinate lattice the very same form has the
+same $d=B$ but only one class. The projections are integral so
+both binary matrices in \eqref{two} vanish. Finally on either
+lattice replace $N$ by the all-ones matrix on the whole space.
+All $T(n)$ directions occur, again with entry rank three, and
+the fibre consists of one class.
+
+The first few values are useful for comparing the dimension
+with the number of independent coefficients.
+\begin{center}
+\begin{tabular}{@{}r|rrrrrr@{}}
+$n$ & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$T(n)$ &15&21&28&36&45&55\\
+$B$ &7&10&14&19&25&32\\
+$T(n)-B$ &8&11&14&17&20&23
+\end{tabular}
+\end{center}
+A rational input by itself has $d=1$. Here is a separate use
+of the local description which still gives exact conclusions
+on infinitely many rational inputs.
+
+\pg
+\subsection*{An integral sequence with a prescribed parity}\label{sequence}
+On the normal lattice $L_+$ let $Q_j$ be the pullback in
+\eqref{basis} of
+\[
+                          j^2 I+jD+N .
+\]
+For $\eta=0,1$ consider the integral Grams
+\[
+                       R_{j,\eta}=2Q_j+\eta Q_* ,
+\]
+with $Q_*$ from page~\pageref{parity}. For every sufficiently
+large positive integer $j$ each has exactly two real classes in
+its fibre. Neither lattice has automorphisms other than $\pm I$.
+The second class is integral precisely for $\eta=0$.
+
+\begin{proof}
+Return to ambient coordinates and divide by $2j^2$ to obtain a
+curve tending to $I$. Its coefficients in powers of $1/j$
+generate the same three free blocks. Indeed the constant and
+linear terms are $I,D$. The last term is $N$ plus $\eta/2$ times
+the ambient block form giving $Q_*$. Its off-diagonal entries
+within each block are still nonzero. The coefficient span thus
+has Jordan closure the extremal plane, in the marked basis as well.
+
+On a compact neighbourhood of the limit use the finite list of
+maximal graphs. A projection that fails to contain all three
+coefficients can meet the curve at only finitely many parameters,
+by one polynomial equation of degree at most two. Any nonuniform
+graph left contains the entire extremal plane in its projection
+by closure. It can therefore give only the displayed mate, up
+to a fixed change of basis.
+
+There are finitely many basis changes to test for isometry to the
+mate and for automorphisms of either member on this compact arc.
+Each change working infinitely often would work on the coefficient
+span, hence on the whole extremal family by preservation of the
+Jordan product. Page~\pageref{normal} excludes these except for
+the two central automorphisms. Finally apply \eqref{even}. All
+entries of $Q_j$ are integral and $(Q_*)_{xx}=5$.
+\end{proof}
+This argument gives no numerical starting index. In particular,
+one should not treat the test for $d=B$ as a decision algorithm
+at a particular rational specialization. Appendix~\ref{transfer}
+gives explicit integral examples on the same lattices with a
+sufficient finite cutoff, by a separate argument
+(page~\pageref{digits}).
+
+\pg
+\section{Checking the calculation}\label{check}
+All proofs above are independent of the example programs.
+The files use Python 3.11 or later with its standard library.
+From the directory containing the article try
+\begin{quote}
+\ttfamily\small
+python -I -B examples.py\\
+python -I -B rigidity.py examples/two.json
+\end{quote}
+The first checks the switch in both directions, the parity example
+and the three outcomes on page~\pageref{examples} in dimensions
+five through eight. The second gives the projection matrices
+multiplied by four, a column and a row for Proposition~\ref{prop:criterion}.
+Replacing \texttt{two.json} by \texttt{one.json} gives one class,
+and \texttt{rational.json} is inconclusive. The program
+\texttt{four.py} checks the residues behind the crossing and the
+four lattices on pages~\pageref{cross}--\pageref{four},
+\texttt{audit.py} checks the package checksums, and
+\texttt{det165.py} repeats the finite calculation of the
+companion note.
+
+\op{The input convention}
+The input lists rational symmetric coefficients, starting with a
+positive definite one. A conclusion applies to positive definite
+linear combinations with rationally independent real multipliers.
+The user supplies that mathematical hypothesis. For a chosen
+combination with dependencies one must first collect coefficients
+in a rational basis of the actual entries. The program accepts
+integers and quoted exact fractions.
+
+\op{Implementation}
+The program closes operators under symmetrized multiplication and
+solves commutation equations using exact row reduction. For the
+search on page~\pageref{algend} the trial matrices are integral,
+so rational eigenvalues are integers. A cubic minimal polynomial
+with three distinct integer roots has exactly one root on the
+increasing branch up to its first critical point. Search that
+integer interval by bisection, bounded below by minus the largest
+absolute row sum. Divide out the root and solve a quadratic.
+The projections are then given by interpolation. The program
+checks their ranks, idempotence, sum, commutation relations and
+self-adjointness.
+
+To check \eqref{two} it writes $\bar U=\bar u\,c$ and tests whether
+$\bar V=\bar u\,\bar v+w c$ with $w$ independent of $\bar u$ and
+$\bar v$ independent of $c$. This is equivalent to the stated
+condition by restriction to $\ker c$. Run \texttt{python -I -B finite.py} to construct both examples of
+Appendix~\ref{transfer} on page~\pageref{digits} in dimension five. The program decodes
+3,904 shifted vectors per example by successive division. It does
+not enumerate the entire spectrum through $H$. Add
+\texttt{-{}-json} to see the three Grams for each example.
+
+\pg
+\section{Scope and review}
+The bound measures the largest number of parameters of a pair
+with equal spectra varying together. The spectrum itself varies
+on that family. A fixed positive matrix has only finitely many
+classes in its fibre by Lemma~\ref{lem:finite}. The algebraic
+test uses very few independent coefficients in some cases.
+Below the bound the general inverse question remains open.
+
+The asymptotic fraction concerns \emph{marked} integer matrices
+in a fixed compact polytope strictly inside the positive cone,
+dilated about zero. If $c(P)=0$, the two error estimates alone
+give no limiting fraction. No assertion is made here for counting
+unmarked classes, for degenerations at the boundary, or for
+a truncation by determinant alone.
+
+\op{Research and review}
+The author used AI assistance in the mathematical investigation,
+proof writing, programming and testing of this preprint. Checks
+within that process do not constitute independent human review.
+There has been no outside human referee report. The text makes
+no claim of priority. The local arguments and dimension proof
+are given in full so that the assertions can be assessed
+independently of the example files.
+
+\medskip
+\noindent Text and original data \copyright\ 2026 bigjokker.
+Licensed under CC BY 4.0. The accompanying programs are under
+the MIT license.
+
+\pg
+\appendix
+\renewcommand{\thethm}{A.\arabic{thm}}
+\setcounter{thm}{0}
+\section{Recovering blocks from a finite list}\label{transfer}
+This appendix is logically independent of the main text. Its
+theorem and proof use none of the results of the main text, and
+nothing in the main text depends on it. Only the application on
+page~\pageref{application} uses the main text: the model and its
+sign rule on page~\pageref{normal}, the example on
+page~\pageref{parity} and the count of sign classes on
+pages~\pageref{tags}--\pageref{line}.
+We can also give an effective example, with an explicit integral
+form and a sufficient squared length cutoff. The argument works
+for \emph{any} partition into coordinate blocks. The diagonal
+case with a specified period is related to the sign recovery in
+\cite[Section 2]{multiplicity}. Here we allow arbitrary periods and
+within-block cross terms, and use a different arithmetic test.
+
+For an integer $r\ge1$ take
+$r\Z^n\subseteq L\subseteq\Z^n$. Let $G$ be supported on the
+blocks and satisfy $CI\le G\le 2CI$ for some $C>0$. Choose a
+prime $p>\max(r^2,4r\sqrt n)$, and put
+\[
+            R=4r^2p^2,\qquad H=CR,\qquad D_0=4pR .
+\]
+Suppose that for every symmetric block diagonal integral $A$,
+\begin{equation}\label{separated}
+ \max_{i,j}|A_{ij}|\le D_0,\quad \tr(GA)=0
+                         \quad\Longrightarrow\quad A=0 .
+\end{equation}
+Only finitely many hyperplanes are excluded. Page~\pageref{digits}
+gives explicit examples.
+
+\begin{thm}\label{thm:transfer}
+Every real lattice of rank $n$ with the same squared lengths as
+$(L,G)$ through $H$ inclusive, with multiplicity, can be placed
+between $r\Z^n$ and $\Z^n$ with metric $G$ and the same counts
+on every orbit of independent block signs. Conversely these
+counts give the full spectrum. The only isometries between such
+placements are the block signs carrying one to the other.
+\end{thm}
+
+Write $F(x)$ for the block diagonal part of $xx^t$. For every
+squared length at most $H$ represented by the competitor,
+select a vector $y$ in $L$ of that length. Its matrix $F(y)$ is
+uniquely determined since its entries have magnitude at most
+$R$ and $\tr(GF(y))=G[y]$. Call it the matrix of the length.
+We shall use \eqref{separated} to lift short scalar identities
+to identities of these matrices.
+
+\pg
+\subsection*{How to lift the frame}\label{lift}
+\begin{lemma}\label{lem:squares}
+Let $0\le a<p/4$ be integral, let $l$ be integral and
+$\delta\in\{0,1\}$. Suppose
+\[
+                    a^2+t l+t^2 r^2\delta
+\]
+is a square of an integer at $t=0,\pm1,\pm p$. If $\delta=0$,
+then $l=0$. Otherwise $l=\pm2ra$.
+\end{lemma}
+\begin{proof}
+At $t=\pm p$ choose signs of the square roots to write them as
+$a+pj$ and $a+pk$ using primality. Their squares give
+\[
+                 p(j^2+k^2-2r^2\delta)=-2a(j+k).
+\]
+When $\delta=0$ the two squares sum to $2a^2$.
+Thus each root has magnitude at most $\sqrt2\,a$,
+so $j=k=0$. Otherwise both $|j|,|k|$ are bounded by
+$\sqrt{2r^2+1/8}+1/4<2r$. If $a\ne0$, then $p$ divides $j+k$,
+forcing $j=-k$ and $j^2=r^2$. If $a=0$, then $p$ divides $l$
+whereas $t=\pm1$ gives $|l|\le r^2<p$.
+\end{proof}
+
+Choose in the competitor $h_i$ of squared length $r^2G_{ii}$
+for each $i$, without assuming independence. For $i\ne j$,
+take the matrices $A_t$ of the
+squared lengths of $h_i+t h_j$ at $t=0,\pm1,\pm p$.
+Those lengths are at most $2Cr^2(p+1)^2\le H$. We have
+\[
+ A_t=A_0+tU+t^2F(r e_j),\qquad U=A_1-A_0-F(r e_j).
+\]
+Indeed the trace pairing gives this by the quadratic expression
+in $t$. The difference has entries bounded by
+$(3+3p)R\le D_0$, so \eqref{separated} applies.
+Here $A_0=F(r e_i)$. Lemma~\ref{lem:squares} applied on every
+diagonal entry gives $U_{kk}=0$ for all $k$, using $i\ne j$.
+Thus $A_1$ comes from a vector with entries of magnitude $r$
+at $i,j$ and zero elsewhere. This proves orthogonality between
+blocks and $\langle h_i,h_j\rangle=\pm r^2G_{ij}$ within one.
+Every off-diagonal entry within a block is nonzero by
+\eqref{separated}.
+
+\pg
+\subsection*{Recovering every coset}\label{recover}
+For a triple in one block, use the squared
+length of $h_i+h_j+h_k$, at most $18Cr^2$. A matrix supported on
+that triple with diagonal $r^2$ and the three signed entries
+$\pm r^2$ pairs to this value. Hence it equals the matrix of the
+length. Being rank one there, the product of the three signs is
+positive. Adjust the signs of the $h_i$ to obtain Gram $r^2G$ and
+place them at $r e_i$. This also proves independence.
+
+Choose any representative $v$ of a competitor coset modulo
+$r\Z^n$ with $|v_i|\le r/2$. Let $A_z$ be the matrix of the
+squared length of $v+rz$ at $z=\pm p e_i$ and at all $z$ with
+entries in $\{0,1,-1\}$ and at most two nonzero entries. These
+lengths are at most $2Cr^2(p+\sqrt n/2)^2\le H$. Then
+\[
+ A_z=A_0+\sum_i z_i U_i+r^2 F(z),\qquad
+ U_i=A_{e_i}-A_0-r^2 F(e_i).
+\]
+Again pair by trace and use $\sum_i |z_i|\le p$ in the bound
+$(3+3p)R$. Each diagonal entry of $A_0$ is at most $nr^2/2$.
+By the lemma along each coordinate the diagonal polynomials on
+the right are $(b_j+rz_j)^2$ for suitable signed integer roots
+$b_j$ of $(A_0)_{jj}$.
+
+For $i\ne j$ in one block the corresponding entry $f$ satisfies
+$f^2=(b_i+rz_i)^2(b_j+rz_j)^2$ on the samples. Vary $z_k$ alone
+at $0,\pm1$ for any other $k$. This forces its linear coefficient
+in $f$ to vanish. The identity on the $3\times3$ grid in $z_i,z_j$
+holds polynomially by degree at most two in each variable.
+The coefficient $r^2$ of $z_i z_j$ fixes the sign. Hence
+$A_z=F(b+rz)$. Comparing squared lengths at $0$ and each $e_i$
+gives $G(v-b)=0$. This proves integrality of the competitor.
+
+For integral $x$ reduced to this box, equality of lengths through
+$H$ gives equal counts on its sign orbit by \eqref{separated}.
+Indeed, even if the competitor alone appeared to meet the orbit,
+the scalar count would force a vector of $L$ with the same $F$.
+The sum over signs of each lattice indicator is periodic modulo
+$r\Z^n$. Equality of the sums extends to every $x$. Divide by
+the common stabilizer size there to recover orbit counts. Equal orbit counts give equal theta functions.
+Finally an isometry must take each $r e_i$ to $\pm r e_i$ by the
+same bound, with signs constant within each block. This proves
+Theorem~\ref{thm:transfer}.
+
+\pg
+\subsection*{Explicit examples with either integrality outcome}\label{digits}
+Write $s$ for the number of independent entries in the blocks.
+Number the upper triangular positions within the blocks from
+$1$ through $s$ in any order. Take the symmetric matrix $E$
+having $b^j$ at position $j$ and zero outside the blocks, with
+\[
+                     b=32 n^2 D_0 .
+\]
+Let $G_*$ be any symmetric matrix supported on the blocks, with
+entries in $\frac14\Z$ of absolute value at most one. Set
+\begin{equation}\label{digitsform}
+ G=8b^{s+1}I+2E+G_*,\qquad C=6b^{s+1}.
+\end{equation}
+The required metric bounds follow by absolute row sums, since
+$n(2b^s+1)\le2b^{s+1}$. To verify \eqref{separated}, multiply
+$\tr(GA)=0$ by four. The only term of degree zero in $b$ has
+absolute value at most $4n^2 D_0<b$. It must therefore vanish.
+Divide out successive powers of $b$. The coefficient at each
+position is either eight or sixteen times the corresponding
+entry of $A$, also of magnitude less than $b$. All vanish.
+Negative coefficients cause no issue with this argument.
+
+\op{Application to the dimension bound}\label{application}
+Use the three blocks on page~\pageref{normal}, take $r=4$ and
+take $G_*$ either zero or the ambient example on
+page~\pageref{parity}. Both $L_+$ and $L_-$ contain $4\Z^n$.
+In either case the first Gram is integral. The second is integral
+in the first case and has a half-integral off-diagonal entry
+in the second case.
+
+The ordinary list through the explicit $H$ now determines
+\emph{exactly two} isometry classes among all real rank-$n$
+competitors. Indeed the two lattices in \eqref{model} have the
+same orbit counts, and pages~\pageref{tags}--\pageref{line}
+bound the number of sign classes by two. The last assertion
+of Theorem~\ref{thm:transfer} rules out any additional
+isometries. This effective construction uses much larger entries
+than the sequence on page~\pageref{sequence}. It does not supply
+a starting index for that particular sequence.
+
+
+\small
+\begin{thebibliography}{9}
+\bibitem{W} S. A. Wolpert.
+\emph{The eigenvalue spectrum as moduli for flat tori}.
+Trans. Amer. Math. Soc. 244 (1978), 313--321.
+\doi{10.1090/S0002-9947-1978-0514879-9}.
+\bibitem{NRR} E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bull. Amer. Math. Soc. 60 (2023), 39--83.
+\doi{10.1090/bull/1770}.
+See also the \href{https://arxiv.org/abs/2110.09457}{preprint}.
+\bibitem{MRR} G. M{\aa}rdby, J. Rowlett and F. Rydell.
+\emph{Three's company in six dimensions: irreducible, isospectral,
+non-isometric flat tori}.
+Proc. Amer. Math. Soc. 154 (2026), 2257--2266.
+\doi{10.1090/proc/17579}.
+\bibitem{multiplicity} bigjokker.
+\emph{Prescribing the number of lattices with a common theta series}.
+Research preprint, version 1.0.0 (2026).
+\doi{10.5281/zenodo.25651575}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,530 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.24in,vmargin=1.04in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Three spectral thresholds in dimension five},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Three spectral thresholds in dimension five\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.12}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathrm{Id}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Three spectral thresholds in dimension five\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Companion to \emph{The dimension of the isospectral locus for flat tori}\\[2pt]
+Version 1.0.0 \quad 26 December 2026}
+\end{center}
+\begin{abstract}
+For one pair of isospectral flat five-tori, how much of the spectrum
+identifies the pair? With volume known the answer is 79 positive
+eigenvalues. With volume unknown it takes 95 to leave a finite set and
+133 to leave just the pair. We give the complete list of possibilities
+from the 79th entry on. A rounding lemma turns a search over a real
+row of a Gram matrix into comparisons of small integer matrices.
+\end{abstract}
+
+\section{What each observation tells us}
+
+A flat torus $\R^5/\Lambda$ has one frequency for every point of the
+dual lattice. Choose a basis of that lattice with real Gram matrix $G$.
+In order, with repetition, our observations are
+\[
+          G[x]=x^t G x,\qquad 0\ne x\in\Z^5 .
+\]
+Thus we omit zero and divide the positive Laplace eigenvalues by
+$4\pi^2$. We count both signs. The volume is $(\det G)^{-1/2}$.
+We identify two Grams if $G'=P^tGP$ with $P\in\GL_5(\Z)$.
+
+\begin{thm}\label{main}
+Take the first $k$ observations from either member on the next page.
+Among \emph{all} flat five-tori the answers, up to isometry, are as follows.
+An interval denotes a full closed interval of distinct classes.
+\end{thm}
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$k$ & Intervals & Additional classes\\
+\midrule
+79--88 & 2 & 7\\
+89--92 & 1 & 9\\
+93--94 & 1 & 8\\
+95--96 & 0 & 10\\
+97--98 & 0 & 8\\
+99--100 & 0 & 7\\
+101--130 & 0 & 4\\
+131--132 & 0 & 3\\
+133 and up & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+With the volume also specified, the answers are exactly the two given
+members for $k\ge79$. An example on page~\pageref{cut} shows that
+78 do not suffice even with volume known.
+
+\pg
+\linespread{1.22}\selectfont
+\section{The pair and its short spectrum}\label{pair}
+
+Use coordinates $(X,b,c,u,v)$ and the positive squared length
+\[
+ \tfrac14(X^2+4b^2-2bc+3c^2+4u^2+2uv+4v^2).
+\]
+For $\epsilon=\pm1$ the frequency lattice consists of the integral
+columns satisfying
+\[
+  X\equiv c\pmod2,\qquad u\equiv X+c+\epsilon b\pmod4,
+  \qquad v\equiv c\pmod4 .
+\]
+One obtains a basis by taking $(x,b,c,y,z)$ free in $\Z^5$ and setting
+\[
+          X=2x+c,\qquad u=2x+2c+\epsilon b+4y,\qquad v=c+4z .
+\]
+This is the five-dimensional instance of the example $Q_*$ and
+its partner in the accompanying article.
+
+\op{Why the whole lists agree}
+Keep $u,v$ fixed. For even $b$ change nothing. For odd $b$
+negate $X$, and if $c$ is even also negate $(b,c)$. These rules
+interchange the two sets of congruences. For instance when $b,c$
+are odd the change of $X+c+\epsilon b$ on moving to the other sign
+is $-2X-2\epsilon b$, divisible by four. When $b$ is odd and $c$
+even the change is $-2X-2c$. Every rule is reversible and preserves
+the displayed form.
+
+\op{Why the two classes differ}
+Write $G_\epsilon$ for the Gram in the free coordinates.
+The first matrix is integral and the second has $bc$ entry $-5/2$.
+Integrality survives every integral basis change.
+Both determinants are 165. Indeed the basis determinant is 32,
+and the two binary blocks of the numerator have determinants 11 and 15.
+
+\op{Input for the inverse problem}
+Direct enumeration gives the following counts. The last row
+counts signed vectors up to and including the stated value.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Squared length &2&3&4&5&6&7&8&9&10\\
+\midrule
+Antipodal pairs&2&3&4&8&4&6&12&11&17\\
+Signed total&4&10&18&34&42&54&78&100&134\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entry 79 therefore tells us every length below 9 with exact multiplicity
+and the existence of at least one pair of length 9. The multiplicity at
+9 is still unknown. We call squared lengths simply lengths below.
+
+\pg
+\section{How to find a basis of a real competitor}\label{basis}
+
+Choose $e_1$ shortest, then at each step take $w$ shortest outside
+the real span of the chosen vectors. Write $d_i=G[e_i]$ and $d=G[w]$.
+We show inductively that the chosen vectors are a basis of all lattice
+points in their span. This is also called a saturated sublattice.
+
+\op{Next length}
+Given a saturated prefix, count its pairs below 9. Discard a prefix
+with any excess. The first deficit gives $d$. In the small finite
+table below every prefix of rank less than five has a deficit and
+every proposed extension satisfies
+\begin{equation}\label{bound}
+                     d+\sum_i d_i<4d .
+\end{equation}
+These tests are made before choosing any new scalar products.
+For the first vector $d=2$ and the sum is empty.
+
+\op{Saturation}\label{saturation}
+For a real coefficient $x=m+u$ with $m\in\Z$ and $0\le u<1$,
+round it to $m+1$ with probability $u$ and otherwise to $m$.
+The error has mean zero and variance at most $1/4$. Round
+coefficients independently in the basis $e_1,\ldots,e_r,w$ of
+the extended span. The expected squared error is at most
+$(d+\sum d_i)/4$, since all mixed terms average to zero.
+For any lattice point of that span, some rounding leaves a lattice
+remainder of length $<d$. This remainder lies in the old span
+and hence lies in the old lattice by induction. This proves saturation.
+
+\op{The last row}
+Store twice the Gram. If $A$ is the old doubled Gram we seek
+\[
+             H=\begin{pmatrix}A& k\\ k^t &2d\end{pmatrix},
+             \qquad k_i=2\langle w,e_i\rangle .
+\]
+Both $w\pm e_i$ lie outside the old span. Their shorter length
+$d+d_i-|k_i|$ is at least $d$, so $|k_i|\le d_i$. If $d+d_i\le9$
+that length is known to be an integer, forcing $k_i\in\Z$.
+
+\op{Example}
+After one choice there is still a missing pair at 2. Hence the
+first two diagonal entries in the doubled matrix are both 4.
+The scalar product in doubled units is between $-2$ and 2 and
+is integral. Up to sign, try $0,1,2$. The value 2 gives a third
+pair at 2 by subtraction and is excluded.
+
+These inequalities suffice through rank four. At the last step five
+old Grams in the reduced calculation allow a real row. We now explain
+why we can enumerate integer rows first even there. Retaining whole
+intervals of real answers will be essential.
+
+\pg
+\section{Rounding a row without losing a short vector}\label{round}
+
+In all five exceptions $d=7$ or $8$ and $(d_i)=(2,2,3,3)$.
+After signs, $A$ has nonpositive off-diagonal entries and
+nonnegative row sums. Thus $F[z]=z^tAz/2$ is a nonnegative
+weighted sum of squares of coordinates and of differences across
+edges $ij$ with $A_{ij}<0$. The weights are half the row sums
+and $-A_{ij}/2$ respectively. All $F[z]$ at integer arguments are
+integers. Put
+\[
+ D_k(z)=F[z]+k^tz,\qquad c=9-d .
+\]
+The length of $w+\sum z_i e_i$ is $d+D_k(z)$. Therefore
+$D_k(z)\ge0$ everywhere on $\Z^4$, and $D_k(z)$ is integral
+whenever it is at most $c$.
+
+\op{Layers}
+Decompose $z$ as a sum of indicators of $\{i:z_i\ge j\}$ and
+negative indicators of $\{i:z_i\le-j\}$ for $j=1,2,\ldots$.
+Split each set further into its connected components in the graph.
+On each coordinate and on each edge difference the contributions
+all have the same weak sign. Indeed before splitting, every layer
+is a nondecreasing function of the coordinate. No edge joins
+distinct components of a layer. Hence
+\[
+ D_k(z)=\sum_y D_k(y)+E(z),\qquad E(z)\ge0 ,
+\]
+where $y$ runs over these signed connected layers, and $E(z)$,
+the sum of the mixed terms of $F$, is independent of $k$.
+
+\op{One common shift}
+Order the four coordinates as follows. For $d=7$, only $k_3,k_4$
+can be nonintegral, so use the original order. For $d=8$ the
+graph is contained in a path on the four vertices. Use path order.
+In both cases the possibly nonintegral coordinates of any connected
+layer form an interval in the ordered list of those coordinates.
+
+Let $p_j$ be the first $j$ terms of $k$ summed in this order, with
+$p_0=0$. For $0\le u<1$ replace the $j$th term by
+\[
+               k'_j=\lfloor p_j+u\rfloor-\lfloor p_{j-1}+u\rfloor .
+\]
+The mean row is $k$, there are only finitely many outputs, and every
+$D_{k'}(y)$ is a floor or ceiling of $D_k(y)$ by telescoping. Indeed, a sum over consecutive positions is the difference of
+two floors with the same shift. Any integral terms added or
+omitted are unchanged. In particular $|k'_i|\le d_i$.
+
+\pg
+\subsection*{What survives at each rounded row}
+
+For $D_k(z)\le c$, each layer has $0\le D_k(y)\le c$.
+Every such term is integral and survives exactly. If $D_k(z)>c$,
+either every layer again survives exactly, or some layer with
+$D_k(y)>c$ rounds to at least $c$. The other contributions remain
+nonnegative. In summary,
+\[
+ D_{k'}(z)=D_k(z)\ \text{if }D_k(z)\le c,\qquad
+ D_{k'}(z)\ge c\ \text{otherwise}.
+\]
+Thus rounding may add pairs at length 9. It preserves every
+length below 9 on exactly its original vectors.
+
+\op{No hidden multiple}
+This calculation concerned only the final coefficient 1. For any
+old row or rounded row $\ell$ here, complete the square over
+$\R^4$ to write
+\[
+       F[z]+\ell^tz=F[z-v]-F[v] .
+\]
+Rounding $v$ independently as on page~\pageref{saturation} gives an integral $z$
+with $F[z-v]\le\sum d_i/4=5/2$. Nonnegativity on integral
+$z$ gives $F[v]\le5/2$. At final coefficient $m$ the complete
+length becomes
+\[
+                   F[z-mv]+m^2(d-F[v]).
+\]
+This proves positive definiteness and excludes $|m|\ge2$
+through 9, since $4(7-5/2)=18$. Negative coefficients are
+accounted for by the other sign.
+
+\op{The finite rule}
+For each fixed $A,d$, group the surviving integer rows by the
+\emph{labelled} data below 9. These data are all the pairs
+$(x,H[x]/2)$ of value below 9, using one sign of each nonzero
+vector. Equal counts alone would lose the argument. Every real
+solution belongs to the convex hull of a group since its rounded
+rows all have the same data.
+
+Conversely, the lengths depend affinely on the row. Any convex
+combination keeps the common data and all other lengths are at
+least 9. For an interior point of a segment, a vector attains 9
+precisely when it does so at both ends. We check this last
+condition explicitly. This proves the rule for arbitrary real
+competitors, including those with irrational inner products.
+
+For example $k=(0.4,0.4)$ on an edge rounds to $(0,0)$, $(0,1)$
+or $(1,0)$. Rounding independently could also give $(1,1)$,
+sending the sum $0.8$ above its ceiling. The single shift prevents
+precisely this problem.\label{roundend}
+
+\pg
+\section{The finite table}\label{finite}
+
+Start at $H=(4)$. Choose $d$ by the first deficit below 9. Check
+\eqref{bound} and the hypotheses on page~\pageref{round} when
+needed. Try the integer box $-d_i\le k_i\le d_i$. Through rank
+four use one lexicographically least row under signed permutations
+preserving the old matrix. This preserves the sublattice, its
+lengths and the possible extensions. At rank five keep the entire
+box so that the labels used for interpolation are compatible.
+
+Discard nonpositive determinants. For the remaining positive
+matrices count through 9. Discard any excess below 9 and require
+that a vector whose last nonzero entry is in position $j$
+has length at least $d_j$. Longer vectors satisfy this automatically.
+At rank five require exact counts below 9 and at least one pair at 9.
+The resulting table is reproduced by \texttt{det165.py}.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Rank & Proposed & Tested & Retained\\
+\midrule
+2 & 5 & 3 & 2\\
+3 & 50 & 15 & 10\\
+4 & 1750 & 628 & 22\\
+5 & 31150 & 31150 & 172\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\op{Representatives}
+Every retained doubled Gram is integrally congruent to
+\[
+ H_d(k)=\begin{pmatrix}K_d&k\\k^t&2d\end{pmatrix}
+ \quad\text{with $d,k$ as on the next page and}
+\]
+\[
+ K_7=\begin{pmatrix}
+ 4&-1&-1&-1\\-1&4&0&0\\-1&0&6&-2\\-1&0&-2&6
+ \end{pmatrix},
+ \qquad
+ K_8=\begin{pmatrix}
+ 4&0&-2&0\\0&4&0&0\\-2&0&6&-2\\0&0&-2&6
+ \end{pmatrix}.
+\]
+Every final row has $d=7$ or 8. Grouping by the rule on the preceding
+page gives 92 singletons, four groups of size two and 24 of size
+three. The four segments from the pairs all give the same interval.
+In each triple one row is the midpoint of the others, and the 24
+segments again give one interval. We use a \emph{single} integral
+change of basis on both ends of each segment.
+
+\pg
+\section{Reading off the answers}\label{answer}
+
+Here $n_j$ counts antipodal pairs at length $j$. The first seven
+rows are the isolated classes at entry 79. The last five are points
+on the two intervals. The names $+$ and $-$ refer to page~\pageref{pair}.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & $d$ & $k^t$ & $\det H$ & $n_9$ & $n_{10}$\\
+\midrule
+ &7&$(0,-1,1,2)$&5194&14&14\\
+ &7&$(-1,0,-2,0)$&5224&13&15\\
+ &7&$(-1,1,1,2)$&5226&12&18\\
+$-$&7&$(-1,0,-2,2)$&5280&11&17\\
+$+$&8&$(-2,-2,0,-2)$&5280&11&17\\
+ &8&$(-1,-2,-2,-1)$&5296&11&15\\
+ &7&$(-1,1,-2,1)$&5306&10&18\\
+\midrule
+$A(0)$&7&$(-1,-1,-1,2)$&5306&11&16\\
+$A(1)$&7&$(-1,-1,0,2)$&5336&9&20\\
+$B(0)$&8&$(-2,-2,-1,0)$&5440&7&17\\
+$B(1)$&8&$(-2,-2,-1,1)$&5488&5&23\\
+$B(2)$&8&$(-2,-2,-1,2)$&5376&9&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+Different rows are distinguished by determinant, $n_9$ or integrality
+of the ordinary Gram. The two continuous families of doubled Grams are
+\[
+ \begin{aligned}
+ A(t)&=H_7((-1,-1,t-1,2)^t), &&0\le t\le1,\\
+ B(t)&=H_8((-2,-2,-1,t)^t), &&0\le t\le2 .
+ \end{aligned}
+\]
+Write $L$ for the right endpoint, 1 or 2. On each segment
+the common data below 9 are exactly the required ones. At length 9
+we find the following numbers of pairs by comparing the same
+vectors at the two ends.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Both ends & Left only & Right only\\
+\midrule
+$A$ & 8 & 3 & 1\\
+$B$ & 5 & 2 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair occurring at just one end has length $9+L$ at the other.
+Every remaining pair outside the short data has length at least 10
+at both ends, by integrality of all endpoint lengths.
+
+\pg
+\subsection*{Distinguishing interval points and locating the cutoffs}\label{cut}
+
+In the open interval, the first length strictly greater than 9 is
+therefore $9+\min(t,L-t)$. This determines $t$ up to reflection.
+The determinants distinguish the two possibilities, since
+\[
+ \begin{aligned}
+        \det A(t)&=5306+116t-86t^2,\\
+        \det B(t)&=5440+128t-80t^2 .
+ \end{aligned}
+\]
+Neither polynomial is symmetric under its reflection and their
+ranges are disjoint. Noninteger $t$ gives some noninteger length,
+which is impossible at any of the twelve tabulated points.
+Thus all identifications have been made.
+
+\op{When the intervals disappear}
+After entry 78, every two additional observations require one
+more pair at 9 until the target's eleven pairs are exhausted.
+The interiors of $B$ and $A$ consequently disappear at entries
+89 and 95 respectively. In detail, at entry 89 the two ends of
+$B$ both survive. Entry 93 requires eight pairs at 9 and eliminates
+$B(0)$. Entry 95 requires nine pairs, so the two ends of $A$ still
+survive. Entry 97 eliminates $A(1)$ and $B(2)$. At entry 99 a
+further loss leaves seven points. Entry 101 requires \emph{exactly} eleven
+pairs at 9 and a first pair at 10. The four possibilities have
+15, 16, 17 and 17 pairs at 10. The next eliminations occur at
+131 and 133, leaving just the two isospectral members.
+This proves the counts on page~\pageref{main}, including the sharp lower bounds.
+
+\op{When the volume is supplied}
+Now $\det H=32\cdot165=5280$. Both intervals have larger
+determinant. Only the two indicated rows remain at entry 79.
+To see why 78 do not suffice, extend $A(t)$ to $-1\le t\le0$.
+At $t=-1$ the determinant is 5104. The new endpoint is positive
+definite by the fixed positive principal corner $K_7$. It has
+the same labelled data below 8 as $A(0)$, with 15 pairs at 8
+including all 12 at $A(0)$. Hence the first 78 entries are
+correct throughout the extension. The determinant passes through
+5280 strictly inside, at
+\[
+                     t=\frac{29-10\sqrt{14}}{43}.
+\]
+The sum of the third and fifth basis vectors now has the
+noninteger length $9+t$. This gives a different torus of the specified
+volume and completes the proof of Theorem~\ref{main}.
+
+\pg
+\section{Reproducing the small computation}
+
+Run \texttt{python -I -B det165.py} with Python 3.11 or later. The
+file uses only standard library integer arithmetic. The proof on
+pages~\pageref{basis}--\pageref{roundend} explains
+why the finite data below cover real competitors.
+
+\op{Counting}
+In \texttt{ball}, write a doubled Gram in blocks as
+$H=\left(\begin{smallmatrix}p&r\\r^t&C\end{smallmatrix}\right)$.
+Use the identity
+\[
+ pH[(x,z)]=(px+rz)^2+(pC-r^tr)[z] .
+\]
+For $H[(x,z)]\le M$, recurse on the last block with bound $pM$.
+For each tail $z$, the integer square root of the remaining budget
+gives the complete interval for $x$. Use the sign making the last
+nonzero coordinate positive and skip zero when counting. The
+normal enumeration bound is $M=18$ or $20$.
+
+\op{Checking the classes}
+The program recomputes the given matrices from the congruences,
+constructs the table, and supplies an integral basis map for every
+surviving row. For a map from $G$ to $G'$ take successive columns
+of prescribed lengths $G'_{jj}$ in $G$, requiring their pairings
+to match the corresponding entries of $G'$. Keep both signs.
+Check $\det P=\pm1$ and $P^t G P=G'$. For an interval also require
+the second endpoint equation with the same $P$. In a group of
+three verify the midpoint entry by entry. Use \texttt{--json}
+to print the matrices and the changes of basis.
+
+\op{Removing the speedup}
+In the default calculation 172 matrix maps and 28 simultaneous
+maps are checked. The optional \texttt{--no-reduction} run disables all signed
+permutation pruning. The numbers retained at ranks two through
+five become 3, 51, 296 and 1600. There are 48 tests of the
+real-row hypotheses, and 64 pairs and 192 triples of rows.
+They give the same twelve classes at integer rows and the
+same two intervals. Both runs leave the lower bound at each
+threshold witnessed by an explicit competitor or interval.
+
+\op{Scope}
+The thresholds concern this particular spectrum. The sign
+bijection and both models are included here so no general
+classification result is needed. Research, writing, programming
+and internal verification used AI assistance. Review has been
+internal. There is no independent human referee report.
+
+\medskip
+\noindent Text and original data \copyright\ 2026 bigjokker.
+Licensed under CC BY 4.0. The program \texttt{det165.py} is under
+the MIT license.
+\end{document}
