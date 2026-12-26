@@ -1,5 +1,7 @@
 # The dimension of the isospectral locus for flat tori
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25654754.svg)](https://doi.org/10.5281/zenodo.25654754)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Article](paper.pdf) · [TeX](paper.tex) · [Companion note](example-165.pdf) · [Verification](VERIFY.md) · [Explicit Grams](examples/finite5.json) · [Sources](SOURCES.md) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
